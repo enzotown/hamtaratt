@@ -1,0 +1,45 @@
+Hämta ett blåbär.
+Hämta en svamp.
+Hämta en sten.
+Hämta ett ekollon.
+Hämta två blåbär.
+Hämta två svampar.
+Hämta två stenar.
+Hämta två ekollon.
+Hämta tre blåbär.
+Hämta tre svampar.
+Hämta tre stenar.
+Hämta tre ekollon.
+Hämta fyra blåbär.
+Hämta fyra svampar.
+Hämta fyra stenar.
+Hämta fyra ekollon.
+Hämta fem blåbär.
+Hämta fem svampar.
+Hämta fem stenar.
+Hämta fem ekollon.
+Precis ett! Bra!
+Precis två! Bra!
+Precis tre! Bra!
+Precis fyra! Bra!
+Precis fem! Bra!
+Du har ett i korgen.
+Du har två i korgen.
+Du har tre i korgen.
+Du har fyra i korgen.
+Du har fem i korgen.
+ett
+två
+tre
+fyra
+fem
+Korgen är full. Töm den!
+Stopp! Det räcker.
+Korgen är tom.
+Hur många har du i korgen?
+Lek fritt! Lägg sakerna i korgen.
+Bra jobbat! Du hämtade precis rätt varje gång.
+# tillagda när talsyntesen togs bort
+Korgen är full!
+Tomt igen — hämta nya!
+Lek fritt! Tryck på sakerna.
