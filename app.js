@@ -162,6 +162,13 @@ function text(str, x, y, fs, col, align, bold) {
   ctx.fillStyle = col || COL.ink;
   ctx.fillText(str, x, y);
 }
+/* Centrerad text som pa smala skarmar inte far borja i Kottens 80x80-horn */
+function cornerSafe(str, fs, bold) {
+  let f = fs, tw = mw(str, f, bold);
+  const maxW = Math.max(120, W - 92);
+  while (tw > maxW && f > 11) { f -= 0.5; tw = mw(str, f, bold); }
+  return { x: Math.max(W / 2, 84 + tw / 2), fs: f };
+}
 function starPath(x, y, r) {
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -226,7 +233,9 @@ function drawSky() {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, COL.sky1); g.addColorStop(1, COL.sky2);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const sx = W * 0.10, sy = H * 0.075, sr = Math.min(W, H) * 0.055;
+  const sr = Math.min(W, H) * 0.055;
+  // solen halls under Skolappars Kotten-horn (80×80 uppe till vanster), kvar till vanster
+  const sx = W * 0.10, sy = Math.max(H * 0.075, 84 + sr * 1.55);
   ctx.save(); ctx.globalAlpha = 0.45;
   el(sx, sy, sr * 1.5, sr * 1.5, '#fbe6b4');
   ctx.restore();
@@ -612,7 +621,8 @@ function drawIntro() {
     drawSak(i === 0 ? 'blabar' : i === 1 ? 'svamp' : 'ekollon', xs[i], fy, s);
   }
   el(W * 0.50, fy + s * 0.95, s * 0.90, s * 0.24, COL.wood);
-  text('Hämta precis så många som siffran säger.', W / 2, L.qY, L.qFs, COL.dim, 'center', false);
+  const tIntro = cornerSafe('Hämta precis så många som siffran säger.', L.qFs, false);
+  text('Hämta precis så många som siffran säger.', tIntro.x, L.qY, tIntro.fs, COL.dim, 'center', false);
 
   const r = clamp(Math.min(W * 0.125, H * 0.09), 40, 88);
   const by = H * 0.875;
@@ -626,7 +636,8 @@ function drawIntro() {
 
 function drawKlar() {
   text('Bra jobbat!', W / 2, L.titleY + L.titleFs * 0.5, L.titleFs * 1.15, COL.ink);
-  text('Du hämtade precis rätt varje gång.', W / 2, L.qY, L.qFs, '#3f8a7a', 'center', false);
+  const tKlar = cornerSafe('Du hämtade precis rätt varje gång.', L.qFs, false);
+  text('Du hämtade precis rätt varje gång.', tKlar.x, L.qY, tKlar.fs, '#3f8a7a', 'center', false);
   const sr = clamp(Math.min(W, H) * 0.030, 11, 22), gap = sr * 2.5;
   const x0 = W / 2 - ((ANTAL - 1) * gap) / 2;
   for (let i = 0; i < ANTAL; i++) {
