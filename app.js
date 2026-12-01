@@ -10,6 +10,11 @@
    Figuren är Kotten (kotten.js). Allt ritas i canvas, inget CDN, inget att läsa för att spela. */
 'use strict';
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -697,6 +702,7 @@ function draw() {
 
 /* ---------------- spellogik ---------------- */
 function nyRunda() {
+  skolStart();
   const r = runda();
   G.slag = r.d;
   G.n = r.n;
@@ -771,6 +777,7 @@ function burst() {
 }
 
 function full() {
+  skolKlar(100);
   G.phase = 'full';
   G.stjarnor = Math.min(ANTAL, G.stjarnor + 1);
   G.pop = 0;
