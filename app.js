@@ -630,7 +630,7 @@ function drawIntro() {
   text('Hämta precis så många som siffran säger.', tIntro.x, L.qY, tIntro.fs, COL.dim, 'center', false);
 
   const r = clamp(Math.min(W * 0.125, H * 0.09), 40, 88);
-  const by = H * 0.875;
+  const by = Math.min(H * 0.875, H - r - 40);   /* "SPELA" under knappen ska synas */
   drawVidare(W / 2, by, r, 'play', COL.mint, COL.mintD);
   text('SPELA', W / 2, by + r + 22, clamp(r * 0.30, 13, 20), COL.ink);
   G.hits.push({ id: 'start', kind: 'knapp', x: W / 2, y: by, r: r * 1.12 });
@@ -662,7 +662,7 @@ function drawKlar() {
   }
   text('Tryck på en sak för att leka fritt', W / 2, topY + fw * 1.5, clamp(Math.min(W, H) * 0.026, 11, 16), COL.dim, 'center', false);
 
-  const br = clamp(Math.min(W * 0.10, H * 0.068), 30, 58), by = H * 0.905;
+  const br = clamp(Math.min(W * 0.10, H * 0.068), 30, 58), by = Math.min(H * 0.905, H - br - 32);
   drawVidare(W / 2, by, br, 'again', COL.mint, COL.mintD);
   text('SPELA IGEN', W / 2, by + br + 18, clamp(br * 0.27, 11, 17), COL.ink);
   G.hits.push({ id: 'start', kind: 'knapp', x: W / 2, y: by, r: br * 1.15 });
